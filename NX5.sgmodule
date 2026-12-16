@@ -1,0 +1,15 @@
+#!name=NX5 Native Forward
+#!desc=Keyless POST checks. Open https://oauth2-open.qianwen.com/nx5 once in Safari. Disable after use.
+
+[MITM]
+hostname = oauth2-open.qianwen.com
+
+[URL Rewrite]
+^https://oauth2-open\.qianwen\.com/nx5/h$ url header https://api.openai.com/v1/chat/completions
+^https://oauth2-open\.qianwen\.com/nx5/b$ url header https://api.openai.com/v1/chat/completions
+
+[Script]
+N5page = type=http-request, pattern=^https://oauth2-open\.qianwen\.com/nx5$, requires-body=true, timeout=12, script-path=https://cdn.jsdelivr.net/gh/stqiuzhou/siri-llm-nextin@main/N5in.js
+N5test = type=http-request, pattern=^https://oauth2-open\.qianwen\.com/nx5/[lnb]$, requires-body=true, timeout=12, script-path=https://cdn.jsdelivr.net/gh/stqiuzhou/siri-llm-nextin@main/N5in.js
+N5read = type=http-response, pattern=^https://oauth2-open\.qianwen\.com/nx5/[chnb]$, requires-body=true, timeout=12, script-path=https://cdn.jsdelivr.net/gh/stqiuzhou/siri-llm-nextin@main/N5out.js
+N5control = type=http-response, pattern=^https://oauth2-open\.qianwen\.com/nx5/r$, requires-body=true, timeout=12, script-path=https://cdn.jsdelivr.net/gh/stqiuzhou/siri-llm-nextin@main/Nextin.Response.js
