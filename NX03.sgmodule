@@ -1,0 +1,12 @@
+#!name=Nextin NX-03
+#!desc=Temporary keyless POST tests only. Open https://oauth2-open.qianwen.com/nx03 in Safari. Disable this module after testing.
+
+[MITM]
+hostname = oauth2-open.qianwen.com
+
+[URL Rewrite]
+^https://oauth2-open\.qianwen\.com/nx03/header/[0-9]{13}$ url header https://api.openai.com/v1/chat/completions
+
+[Script]
+NX03.check = type=http-request, pattern=^https://oauth2-open\.qianwen\.com/nx03(?:/native|/probe/[DPOSVRF])?$, requires-body=true, timeout=12, script-path=https://cdn.jsdelivr.net/gh/stqiuzhou/siri-llm-nextin@456204b61d65bbf64b67872dc9b33252dde303f9/Nextin.NX03.js
+NX03.reply = type=http-response, pattern=^https://oauth2-open\.qianwen\.com/nx03/(?:native|header/[0-9]{13})$, requires-body=true, timeout=8, script-path=https://cdn.jsdelivr.net/gh/stqiuzhou/siri-llm-nextin@456204b61d65bbf64b67872dc9b33252dde303f9/Nextin.NX03.js
