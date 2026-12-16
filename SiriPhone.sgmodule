@@ -1,0 +1,10 @@
+#!name=Siri Phone · Nextin
+#!desc=在千问扩展的反馈页打开本机面板，自动检查 OpenAI 连接，不含密钥。使用时请停用旧的 Siri 面板和问答规则。
+
+[MITM]
+hostname = oauth2-open.qianwen.com, prod-yabuli.qianwen.com
+
+[Script]
+PhoneEntry = type=http-request, pattern=^https://oauth2-open\.qianwen\.com/(?:gateway/oauth/banned|siri-llm/)(?:\?.*)?$, timeout=15, script-path=https://cdn.jsdelivr.net/gh/stqiuzhou/siri-llm-nextin@main/PhoneV1.js
+PhonePanel = type=http-request, pattern=^https://oauth2-open\.qianwen\.com/siri-llm/api/[a-z-]+(?:\?.*)?$, requires-body=true, max-size=262144, timeout=120, script-path=https://cdn.jsdelivr.net/gh/stqiuzhou/siri-llm-nextin@main/PhoneV1.js
+PhoneSiri = type=http-request, pattern=^https://prod-yabuli\.qianwen\.com/v1/sessions/(?:[\w-]+/)?responses(?:\?.*)?$, requires-body=true, max-size=4194304, timeout=120, script-path=https://cdn.jsdelivr.net/gh/stqiuzhou/siri-llm-nextin@main/PhoneV1.js
