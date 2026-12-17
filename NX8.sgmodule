@@ -1,0 +1,15 @@
+#!name=NX8 Response Test
+#!desc=Only synthetic Safari POSTs. Open https://prod-yabuli.qianwen.com/nx8 then disable after testing. The two tagged response patterns are for rewritten requests only. No additional MITM hosts.
+
+[MITM]
+hostname = prod-yabuli.qianwen.com
+
+[Script]
+NX8Page = type=http-request, pattern=^https://prod-yabuli\.qianwen\.com(:443)?/nx8$, requires-body=true, max-size=65536, timeout=15, script-path=https://cdn.jsdelivr.net/gh/stqiuzhou/siri-llm-nextin@ffb70626e56109a7985794c4b1af6814dd438baa/NX8.js
+NX8Scope = type=http-request, pattern=^https://prod-yabuli\.qianwen\.com(:443)?/nx8/(local|self|raw|dest|pair|code|stream|dual)$, requires-body=true, max-size=65536, timeout=15, script-path=https://cdn.jsdelivr.net/gh/stqiuzhou/siri-llm-nextin@ffb70626e56109a7985794c4b1af6814dd438baa/NX8.js
+NX8Control = type=http-response, pattern=^https://prod-yabuli\.qianwen\.com(:443)?/nx8/(control|self)$, requires-body=true, max-size=65536, timeout=15, script-path=https://cdn.jsdelivr.net/gh/stqiuzhou/siri-llm-nextin@ffb70626e56109a7985794c4b1af6814dd438baa/Nextin.Response.js
+NX8Raw = type=http-response, pattern=^https://prod-yabuli\.qianwen\.com(:443)?/nx8/(raw|pair)$, requires-body=true, max-size=65536, timeout=15, script-path=https://cdn.jsdelivr.net/gh/stqiuzhou/siri-llm-nextin@ffb70626e56109a7985794c4b1af6814dd438baa/N5out.js
+NX8Dest = type=http-response, pattern=^https://api\.openai\.com(:443)?/v1/chat/completions[?]nx8_empty=317da91b$, requires-body=true, max-size=65536, timeout=15, script-path=https://cdn.jsdelivr.net/gh/stqiuzhou/siri-llm-nextin@ffb70626e56109a7985794c4b1af6814dd438baa/N5out.js
+NX8Code = type=http-response, pattern=^https://prod-yabuli\.qianwen\.com(:443)?/nx8/code$, requires-body=true, max-size=65536, timeout=15, argument=reply=code, script-path=https://cdn.jsdelivr.net/gh/stqiuzhou/siri-llm-nextin@ffb70626e56109a7985794c4b1af6814dd438baa/NX8.js
+NX8Stream = type=http-response, pattern=^https://prod-yabuli\.qianwen\.com(:443)?/nx8/(stream|dual)$, requires-body=true, max-size=65536, timeout=15, argument=reply=sse, script-path=https://cdn.jsdelivr.net/gh/stqiuzhou/siri-llm-nextin@ffb70626e56109a7985794c4b1af6814dd438baa/NX8.js
+NX8Dual = type=http-response, pattern=^https://api\.openai\.com(:443)?/v1/chat/completions[?]nx8_empty=317da91s$, requires-body=true, max-size=65536, timeout=15, argument=reply=sse, script-path=https://cdn.jsdelivr.net/gh/stqiuzhou/siri-llm-nextin@ffb70626e56109a7985794c4b1af6814dd438baa/NX8.js
