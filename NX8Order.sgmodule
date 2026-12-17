@@ -1,0 +1,14 @@
+#!name=NX8 Order Test
+#!desc=Use alone without NX8 Response Test. The same /nx8 Safari page, response scripts first. Control, Target URL and Status use plain origin responses. Disable after test.
+
+[MITM]
+hostname = prod-yabuli.qianwen.com
+
+[Script]
+NX8OPage = type=http-request, pattern=^https://prod-yabuli\.qianwen\.com(:443)?/nx8$, requires-body=true, max-size=65536, timeout=15, script-path=https://cdn.jsdelivr.net/gh/stqiuzhou/siri-llm-nextin@ffb70626e56109a7985794c4b1af6814dd438baa/NX8.js
+NX8OControl = type=http-response, pattern=^https://prod-yabuli\.qianwen\.com(:443)?/nx8/(control|self|stream|dual)$, requires-body=true, max-size=65536, timeout=15, argument=reply=sse, script-path=https://cdn.jsdelivr.net/gh/stqiuzhou/siri-llm-nextin@ffb70626e56109a7985794c4b1af6814dd438baa/NX8.js
+NX8OCode = type=http-response, pattern=^https://prod-yabuli\.qianwen\.com(:443)?/nx8/code$, requires-body=true, max-size=65536, timeout=15, argument=reply=code, script-path=https://cdn.jsdelivr.net/gh/stqiuzhou/siri-llm-nextin@ffb70626e56109a7985794c4b1af6814dd438baa/NX8.js
+NX8ORaw = type=http-response, pattern=^https://prod-yabuli\.qianwen\.com(:443)?/nx8/(raw|pair|dest)$, requires-body=true, max-size=65536, timeout=15, script-path=https://cdn.jsdelivr.net/gh/stqiuzhou/siri-llm-nextin@ffb70626e56109a7985794c4b1af6814dd438baa/N5out.js
+NX8OReply = type=http-response, pattern=^https://api\.openai\.com(:443)?/v1/chat/completions[?]nx8_empty=317da91b$, requires-body=true, max-size=65536, timeout=15, script-path=https://cdn.jsdelivr.net/gh/stqiuzhou/siri-llm-nextin@ffb70626e56109a7985794c4b1af6814dd438baa/N5out.js
+NX8OSse = type=http-response, pattern=^https://api\.openai\.com(:443)?/v1/chat/completions[?]nx8_empty=317da91s$, requires-body=true, max-size=65536, timeout=15, argument=reply=sse, script-path=https://cdn.jsdelivr.net/gh/stqiuzhou/siri-llm-nextin@ffb70626e56109a7985794c4b1af6814dd438baa/NX8.js
+NX8OScope = type=http-request, pattern=^https://prod-yabuli\.qianwen\.com(:443)?/nx8/(local|self|raw|pair|stream|dual)$, requires-body=true, max-size=65536, timeout=15, script-path=https://cdn.jsdelivr.net/gh/stqiuzhou/siri-llm-nextin@ffb70626e56109a7985794c4b1af6814dd438baa/NX8.js
