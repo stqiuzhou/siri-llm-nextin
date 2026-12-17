@@ -1,0 +1,8 @@
+#!name=NX12 Phone Handoff
+#!desc=Temporary Safari-only anonymous test. Visit /nx12 and tap Test. No real Siri rules. Disable afterwards.
+
+[MITM]
+hostname = prod-yabuli.qianwen.com
+
+[Script]
+NX12Web = type=http-request, pattern=^https://prod-yabuli\.qianwen\.com(:443)?/nx12(/(arm|mock|listen|work|ok|fail|clear|turn/[0-9a-f]{16}/[1-9]))?$, requires-body=true, max-size=65536, timeout=15, script-path=https://cdn.jsdelivr.net/gh/stqiuzhou/siri-llm-nextin@7383e9ac16b75d370e3baeb46325f699ef79a7c2/NX12.js
