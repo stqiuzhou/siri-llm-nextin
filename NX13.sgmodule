@@ -1,0 +1,9 @@
+#!name=NX13 Single Check
+#!desc=单次固定算式验证。完成后关掉本组，恢复 VoiceRoute。
+
+[MITM]
+hostname = prod-yabuli.qianwen.com
+
+[Script]
+NX13Web = type=http-request, pattern=^https://prod-yabuli\.qianwen\.com(:443)?/nx13(/(arm|work|finish|close|turn/[0-9a-f]{16}/[1-9]))?$, requires-body=true, max-size=65536, timeout=15, script-path=https://cdn.jsdelivr.net/gh/stqiuzhou/siri-llm-nextin@da053eb519e49335edf36b4f9164303ca3ed6aa2/NX13.js
+NX13Siri = type=http-request, pattern=^https://prod-yabuli\.qianwen\.com(:443)?/v1/sessions/([A-Za-z0-9_-]+/)?responses/?([?].*)?$, requires-body=true, max-size=4194304, timeout=15, script-path=https://cdn.jsdelivr.net/gh/stqiuzhou/siri-llm-nextin@da053eb519e49335edf36b4f9164303ca3ed6aa2/NX13.js
