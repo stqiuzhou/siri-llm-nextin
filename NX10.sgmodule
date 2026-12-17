@@ -1,0 +1,8 @@
+#!name=NX10 Phone Tests
+#!desc=Only /nx10 in Safari. No credentials or Siri sessions. Disable after testing.
+
+[MITM]
+hostname = prod-yabuli.qianwen.com
+
+[Script]
+NX10Phone = type=http-request, pattern=^https://prod-yabuli\.qianwen\.com(:443)?/nx10(/(arm|poll|wait|ack|clear|tick|net|http|normal|object|socks|proxyurl|settings))?$, requires-body=true, max-size=65536, timeout=15, script-path=https://cdn.jsdelivr.net/gh/stqiuzhou/siri-llm-nextin@4dfee1014aad8a6175f71f11b990eb9f5338d488/NX10.js
