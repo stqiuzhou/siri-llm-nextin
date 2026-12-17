@@ -1,0 +1,11 @@
+#!name=NX6 Limited Test
+#!desc=Only the local /nx6 diagnostic and a synthetic session. Open https://prod-yabuli.qianwen.com/nx6 and tap Run. Disable after testing.
+
+[MITM]
+hostname = prod-yabuli.qianwen.com
+
+[Script]
+NX6Page = type=http-request, pattern=^https://prod-yabuli\.qianwen\.com(:443)?/nx6$, requires-body=true, timeout=15, script-path=https://cdn.jsdelivr.net/gh/stqiuzhou/siri-llm-nextin@5c5db2183c240cf5499d9ead414de4f81bb7d1a1/NX6.js
+NX6Head = type=http-request, pattern=^https://prod-yabuli\.qianwen\.com(:443)?/nx6h$, timeout=15, script-path=https://cdn.jsdelivr.net/gh/stqiuzhou/siri-llm-nextin@5c5db2183c240cf5499d9ead414de4f81bb7d1a1/NX6.js
+NX6Check = type=http-request, pattern=^https://prod-yabuli\.qianwen\.com(:443)?/nx6/(local|post|list|file|plain|route)$, requires-body=true, max-size=4194304, timeout=30, script-path=https://cdn.jsdelivr.net/gh/stqiuzhou/siri-llm-nextin@5c5db2183c240cf5499d9ead414de4f81bb7d1a1/NX6.js
+NX6Session = type=http-request, pattern=^https://prod-yabuli\.qianwen\.com(:443)?/v1/sessions/nx6diag/responses$, requires-body=true, max-size=4194304, timeout=30, script-path=https://cdn.jsdelivr.net/gh/stqiuzhou/siri-llm-nextin@5c5db2183c240cf5499d9ead414de4f81bb7d1a1/NX6.js
