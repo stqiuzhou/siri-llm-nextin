@@ -1,0 +1,11 @@
+#!name=NX7 Limited Test
+#!desc=Temporary diagnostic. Disable overlapping Siri rules. GET /nx7 for anonymous POST tests. Only the fixed Siri test command returns a local NX7 code. Disable after testing.
+
+[MITM]
+hostname = prod-yabuli.qianwen.com
+
+[Script]
+NX7Page = type=http-request, pattern=^https://prod-yabuli\.qianwen\.com(:443)?/nx7$, requires-body=true, timeout=15, script-path=https://cdn.jsdelivr.net/gh/stqiuzhou/siri-llm-nextin@e17c90dc54d8fb667b619700fbcdff501837667f/NX7.js
+NX7POST = type=http-request, pattern=^https://prod-yabuli\.qianwen\.com(:443)?/nx7/(via|chain|fetch|policy|long)$, requires-body=true, max-size=4096, timeout=25, script-path=https://cdn.jsdelivr.net/gh/stqiuzhou/siri-llm-nextin@e17c90dc54d8fb667b619700fbcdff501837667f/NX7.js
+NX7Reply = type=http-response, pattern=^https://prod-yabuli\.qianwen\.com(:443)?/nx7/chain$, requires-body=true, max-size=65536, timeout=10, script-path=https://cdn.jsdelivr.net/gh/stqiuzhou/siri-llm-nextin@e17c90dc54d8fb667b619700fbcdff501837667f/NX7.js
+NX7Marker = type=http-request, pattern=^https://prod-yabuli\.qianwen\.com(:443)?/v1/sessions/([A-Za-z0-9_.%-]+/)?responses/?([?].*)?$, requires-body=true, max-size=4194304, timeout=15, script-path=https://cdn.jsdelivr.net/gh/stqiuzhou/siri-llm-nextin@e17c90dc54d8fb667b619700fbcdff501837667f/NX7.js
