@@ -1,0 +1,9 @@
+#!name=NX11 Script Timing
+#!desc=Temporary cross-group check. Needs NX10. Only synthetic paths. Disable after test.
+
+[MITM]
+hostname = prod-yabuli.qianwen.com
+
+[Script]
+NX11Page = type=http-request, pattern=^https://prod-yabuli\.qianwen\.com(:443)?/nx11(/(read|ack|fresh|end))?$, requires-body=true, max-size=65536, timeout=12, script-path=https://cdn.jsdelivr.net/gh/stqiuzhou/siri-llm-nextin@37042f874c2a5fb0f44c4cf7fab92873d2aecca1/NX11.js
+NX11Reply = type=http-response, pattern=^https://prod-yabuli\.qianwen\.com(:443)?/(nx11/origin|nx10/net)$, requires-body=true, max-size=65536, timeout=12, script-path=https://cdn.jsdelivr.net/gh/stqiuzhou/siri-llm-nextin@37042f874c2a5fb0f44c4cf7fab92873d2aecca1/NX11.js
